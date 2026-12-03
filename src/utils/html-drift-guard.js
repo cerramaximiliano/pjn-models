@@ -52,7 +52,8 @@ const ESTADO_REGEX = new RegExp(
 
 // Una carátula bien extraída del PJN contiene el separador "C/" entre actor y
 // demandado, y/o "S/" antes del objeto. Si no matchea ninguno, es sospechosa.
-const CARATULA_SHAPE_REGEX = /\sC\/|\sS\/|\sVS\.?\s/i;
+// Los pedidos de quiebra del fuero Comercial ("X LE PIDE LA QUIEBRA Y") son válidos sin separador (3/12/2026: 53 avisos en un día).
+const CARATULA_SHAPE_REGEX = /\sC\/|\sS\/|\sVS\.?\s|\sLE PIDE LA QUIEBRA\s/i;
 
 function isPlainObject(x) {
   return x !== null && typeof x === 'object' && !Array.isArray(x);
