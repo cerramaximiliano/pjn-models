@@ -110,6 +110,15 @@ function entradasDelAnio(year, { feriaJulio = null } = {}) {
 		verificado: true,
 		notas: 'Día no laborable — sin actividad tribunalicia (inhábil a los fines procesales).',
 	});
+	// Día del Trabajador Judicial (Ley 26.674): asueto con suspensión de términos en
+	// los fueros nacionales y federales. Fecha fija, no se traslada.
+	put(`${y}-11-16`, {
+		tipo: 'asueto',
+		descripcion: 'Día del Trabajador Judicial',
+		fuente: 'Ley 26.674',
+		verificado: true,
+		notas: 'Inhábil para el Poder Judicial (suspensión de términos); no es feriado general.',
+	});
 	const trasladables = [
 		[`${y}-06-17`, 'Paso a la Inmortalidad del Gral. Martín Miguel de Güemes'],
 		[`${y}-08-17`, 'Paso a la Inmortalidad del Gral. José de San Martín'],
