@@ -248,5 +248,10 @@ schema.index({ causaId: 1, fecha: -1, posicionDia: 1 });
 schema.index({ causaId: 1, sourceId: 1 }, { unique: true });
 // Queries cross-causa por fuero+fecha (notification coordinator, etc.).
 schema.index({ fuero: 1, fecha: -1 });
+// «N sin ver» del listado de carpetas del hub (folderNovedadesService.enriquecerListado): movimientos de un
+// lote de causas dados de alta después de la última apertura. Sin este índice leía todos los movimientos de
+// esas causas (162.792 para un estudio de 442 carpetas) en cada apertura del listado. Creado en producción
+// el 21/12/2026 con este mismo nombre.
+schema.index({ causaId: 1, firstSeenAt: 1 });
 
 module.exports = mongoose.models.PjnMovement || mongoose.model("PjnMovement", schema);
